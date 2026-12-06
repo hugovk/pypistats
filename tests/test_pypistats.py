@@ -285,11 +285,11 @@ class TestPypiStats:
         ]
         expected_output = [
             # red
-            {"category": "2.7", "downloads": 1, "percent": "\x1b[31m1.00%\x1b[0m"},
+            {"category": "2.7", "downloads": 1, "percent": "\x1b[31m1.00%\x1b[39m"},
             # yellow
-            {"category": "3.5", "downloads": 10, "percent": "\x1b[33m10.00%\x1b[0m"},
+            {"category": "3.5", "downloads": 10, "percent": "\x1b[33m10.00%\x1b[39m"},
             # green
-            {"category": "3.10", "downloads": 89, "percent": "\x1b[32m89.00%\x1b[0m"},
+            {"category": "3.10", "downloads": 89, "percent": "\x1b[32m89.00%\x1b[39m"},
             {"category": "Total", "downloads": 100},
         ]
         percent_data = pypistats._percent(data)
