@@ -40,7 +40,7 @@ dependencies = [
   "platformdirs",
   "prettytable>=3.12",
   "python-slugify",
-  "termcolor>=3.2",
+  "termcolor>=3.4",
   "urllib3>=2",
 ]
 optional-dependencies.numpy = [

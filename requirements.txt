@@ -8,5 +8,5 @@ pyfakefs==6.3.2
 pytest==9.2.0
 pytest-cov==7.1.0
 python-slugify==9.2.0
-termcolor==3.3.0
+termcolor==3.4.0
 urllib3==2.8.0

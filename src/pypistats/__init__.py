@@ -365,16 +365,16 @@ def _colourify(data) -> list:
         if "percent" not in row:
             continue
 
-        from termcolor import colored
+        from termcolor import green, red, yellow
 
         percent = float(row["percent"].rstrip("%"))
         if percent <= 5:
-            colour = "red"
+            colour = red
         elif percent <= 15:
-            colour = "yellow"
+            colour = yellow
         else:
-            colour = "green"
-        row["percent"] = colored(row["percent"], colour)
+            colour = green
+        row["percent"] = colour(row["percent"])
     return data
 
 
@@ -418,9 +418,9 @@ def _prettytable(
     # Apply bold to header?
     def h(header: str) -> str:
         if color != "no" and format_ == "pretty":
-            from termcolor import colored
+            from termcolor import bold
 
-            return colored(header, attrs=["bold"])
+            return bold(header)
         return header
 
     for header in headers:

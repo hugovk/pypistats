@@ -442,9 +442,9 @@ def main() -> None:
         except (pypistats.HTTPError, ValueError) as e:
             prefix = "Error:"
             if args.color != "no":
-                from termcolor import colored
+                from termcolor import bold, red
 
-                prefix = colored(prefix, "red", attrs=["bold"])
+                prefix = bold(red(prefix))
             sys.exit(f"{prefix} {e}")
 
 
