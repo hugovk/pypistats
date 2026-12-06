@@ -53,9 +53,10 @@ optional-dependencies.pandas = [
 optional-dependencies.tests = [
   "freezegun",
   "pyfakefs",
-  "pytest",
+  "pytest>=9",
   "pytest-cov",
 ]
+urls."Issue tracker" = "https://github.com/hugovk/pypistats/issues"
 urls.Changelog = "https://github.com/hugovk/pypistats/releases"
 urls.Homepage = "https://github.com/hugovk/pypistats"
 urls.Source = "https://github.com/hugovk/pypistats"
@@ -113,7 +114,6 @@ num_workers = 4
 show_error_codes = true
 
 [tool.pytest]
-addopts = [ "--color=yes" ]
 minversion = "9.0"
 testpaths = [ "tests" ]
 
@@ -121,6 +121,8 @@ testpaths = [ "tests" ]
 run.omit = [
   "**/__main__.py",
 ]
+run.disable_warnings = [ "no-sysmon" ]  # 3.11
+run.core = "sysmon"  # default for 3.14+, available for 3.12+
 # Regexes for lines to exclude from consideration
 report.exclude_also = [
   # Don't complain if non-runnable code isn't run:
