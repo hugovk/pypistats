@@ -61,6 +61,28 @@ class TestCache:
         # Assert
         assert data == {}
 
+    def test_load_cache_bad_utf8(self) -> None:
+        # Arrange
+        with tempfile.NamedTemporaryFile(delete=False) as f:
+            f.write(b"\xff\xfe not utf-8")
+
+        # Act
+        data = _cache.load(Path(f.name))
+
+        # Assert
+        assert data == {}
+
+    def test_load_cache_not_a_dict(self) -> None:
+        # Arrange
+        with tempfile.NamedTemporaryFile(delete=False) as f:
+            f.write(b"[]")
+
+        # Act
+        data = _cache.load(Path(f.name))
+
+        # Assert
+        assert data == {}
+
     def test_cache_round_trip(self) -> None:
         # Arrange
         filename = _cache.CACHE_DIR / "test_cache_round_trip.json"
