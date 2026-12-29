@@ -27,13 +27,15 @@ def load(cache_file: Path):
     if not cache_file.exists():
         return {}
 
-    with cache_file.open("r") as f:
-        try:
+    try:
+        with cache_file.open("r") as f:
             data = json.load(f)
-        except json.decoder.JSONDecodeError:
-            return {}
+    except (OSError, UnicodeDecodeError, json.decoder.JSONDecodeError):
+        return {}
 
-    return data
+    # A cache file containing valid JSON of the wrong type is just as
+    # unusable as a corrupt one; callers expect a dict.
+    return data if isinstance(data, dict) else {}
 
 
 def save(cache_file: Path, data) -> None:
