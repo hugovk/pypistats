@@ -1,5 +1,5 @@
 freezegun
-mypy==2.4.1
+mypy==2.5.0
 pandas-stubs
 platformdirs
 prettytable
