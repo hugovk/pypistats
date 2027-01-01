@@ -175,6 +175,9 @@ def pypi_stats_api(
     if format is None:
         return data
 
+    if not data and format not in ("numpy", "pandas"):
+        return "No data found for the requested date range"
+
     if color != "no" and format in ("markdown", "pretty", "rst", "tsv"):
         data = _colourify(data)
 
@@ -323,8 +326,8 @@ def _grand_total(data: dict | list) -> dict | list:
     if isinstance(data, dict):
         return data
 
-    # No need when there's only one row
-    if len(data) == 1:
+    # No need with fewer than two rows
+    if len(data) < 2:
         return data
 
     grand_total = _grand_total_value(data)
@@ -342,8 +345,8 @@ def _percent(data: dict | list) -> dict | list:
     if isinstance(data, dict):
         return data
 
-    # No need when there's only one row
-    if len(data) == 1:
+    # No need with fewer than two rows
+    if len(data) < 2:
         return data
 
     grand_total = _grand_total_value(data)

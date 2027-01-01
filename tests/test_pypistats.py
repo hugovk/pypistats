@@ -145,6 +145,35 @@ class TestPypiStats:
             assert row["date"] >= start_date
             assert row["date"] <= end_date
 
+    @pytest.mark.parametrize("total", ["all", "daily", "monthly"])
+    @mock.patch("urllib3.request")
+    def test_empty_date_range(self, mock_request, total: str) -> None:
+        mock_request.return_value = mock_urllib3_response(SAMPLE_RESPONSE_OVERALL)
+
+        output = pypistats.overall("pip", start_date="2020-05-03", total=total)
+
+        assert output == "No data found for the requested date range"
+
+    @mock.patch("urllib3.request")
+    def test_empty_date_range_preserves_raw_formats(self, mock_request) -> None:
+        mock_request.return_value = mock_urllib3_response(SAMPLE_RESPONSE_OVERALL)
+
+        assert pypistats.overall("pip", start_date="2020-05-03", format=None) == []
+        output = pypistats.overall("pip", start_date="2020-05-03", format="json")
+        assert json.loads(output)["data"] == []
+
+    @pytest.mark.parametrize("output_format", ["numpy", "pandas"])
+    @mock.patch("urllib3.request")
+    def test_empty_date_range_array_formats(
+        self, mock_request, output_format: str
+    ) -> None:
+        pytest.importorskip(output_format)
+        mock_request.return_value = mock_urllib3_response(SAMPLE_RESPONSE_OVERALL)
+
+        output = pypistats.overall("pip", start_date="2020-05-03", format=output_format)
+
+        assert output.size == 0
+
     @mock.patch("urllib3.request")
     def test_warn_if_start_date_before_earliest_available(self, mock_request) -> None:
         # Arrange
